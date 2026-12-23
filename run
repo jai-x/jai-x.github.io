@@ -1,0 +1,39 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Usage:
+#   ./run           build (with drafts), serve and rebuild on changes
+#   ./run generate  build the production site into www/
+#   ./run serve     serve www/ only
+
+$stdout.sync = true
+
+require "bundler/setup"
+Bundler.require
+
+loader = Zeitwerk::Loader.new
+loader.push_dir(File.join(__dir__, "src"))
+loader.enable_reloading
+loader.setup
+loader.eager_load
+
+case ARGV.first
+when "generate"
+  Website.new.generate
+when "serve"
+  Website.new.serve
+when nil
+  Website.new(drafts: true).generate
+  Process.detach(fork { Website.new.serve })
+
+  Filewatcher.new(Website::WATCHED_FILES).watch do
+    loader.reload
+    loader.eager_load
+    Website.new(drafts: true).generate
+  rescue StandardError => e
+    puts e.backtrace
+    puts "❌ #{e.message}"
+  end
+else
+  abort "Unknown command: #{ARGV.first}. Usage: ./run [generate|serve]"
+end

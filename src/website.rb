@@ -1,42 +1,48 @@
 # frozen_string_literal: true
 
 class Website
-  def self.generate(with_drafts: false)
-    new(with_drafts: with_drafts).generate
-  end
+  ROOT = Pathname.new(__dir__).parent
+  WEB_ROOT = ROOT.join("www")
+  WATCHED_FILES = ["src/**/*.rb", "posts/*.md", "projects.md", "ideas.md"]
+                  .map { |glob| ROOT.join(glob).to_s }
+                  .freeze
+  PORT = 8001
 
-  def initialize(with_drafts: false)
-    @with_drafts = with_drafts
+  def initialize(drafts: false)
+    @drafts = drafts
   end
 
   def generate
     pages.each { |page| writer.write page }
   end
 
+  def serve
+    server = WEBrick::HTTPServer.new(Port: PORT, DocumentRoot: WEB_ROOT.to_s)
+    trap("INT") { server.shutdown }
+    puts "🚀 Serving on http://localhost:#{PORT}"
+    server.start
+  end
+
   private
 
   def pages
-    posts = @with_drafts ? all_posts : all_posts.reject(&:draft?)
+    posts = @drafts ? all_posts : all_posts.reject(&:draft?)
 
-    @pages = make_pages(posts)
-  end
-
-  def make_pages(posts)
     [
       Pages::NotFoundPage.new,
       Pages::HomePage.new(posts),
       *posts.map { |post| Pages::PostPage.new(post) },
-    ].freeze
+    ]
   end
 
   def all_posts
-    @all_posts ||= Dir["./posts/*.md"]
-                   .map { |src| Post.new(src) }
-                   .sort
-                   .reverse
+    Dir[ROOT.join("posts", "*.md")]
+      .map { |src| Post.new(src) }
+      .sort
+      .reverse
   end
 
   def writer
-    @writer ||= PageWriter.new(prefix: "./www")
+    @writer ||= PageWriter.new(prefix: WEB_ROOT.to_s)
   end
 end

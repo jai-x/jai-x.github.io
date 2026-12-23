@@ -1,1 +1,0 @@
-bundle exec ruby src/generate.rb $@
