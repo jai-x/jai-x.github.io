@@ -7,7 +7,7 @@ module Pages
     end
 
     def view_template
-      render Layout.new("404") do
+      render Layout.new(site, "404") do
         h1 { "404" }
         p { "Page not found" }
       end

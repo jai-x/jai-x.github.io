@@ -1,0 +1,7 @@
+port: 8001
+
+info:
+  name: 'jai.moe'
+  links:
+    - name: 'contact'
+      link: 'https://jaisharma.co.uk'

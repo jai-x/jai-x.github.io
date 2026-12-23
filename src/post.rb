@@ -1,6 +1,12 @@
 # frozen_string_literal: true
 
 class Post
+  def self.all(drafts: false)
+    posts = Dir[Website::ROOT.join("content", "posts", "*.md")].map { |path| new(path) }
+    posts = posts.reject(&:draft?) unless drafts
+    posts.sort.reverse
+  end
+
   attr_reader :markdown
 
   def initialize(md_path)
@@ -19,7 +25,7 @@ class Post
   end
 
   def draft?
-    @draft ||= markdown.lines[2].strip == "draft"
+    markdown.lines[2].strip == "draft"
   end
 
   def slug

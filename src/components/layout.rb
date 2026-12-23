@@ -2,7 +2,8 @@
 
 module Components
   class Layout < Phlex::HTML
-    def initialize(title)
+    def initialize(site, title)
+      @site = site
       @title_text = title
     end
 
@@ -17,14 +18,16 @@ module Components
           link rel: "preload", href: "/static/fira_code_regular.ttf", as: "font", crossorigin: true
           link rel: "icon", href: "/static/favicon.svg", type: "image/svg+xml"
           link rel: "stylesheet", href: "/static/main.css"
-          title { "#{title_text} | jai.moe" }
+          title { "#{title_text} | #{site[:info][:name]}" }
         end
 
         body do
           nav do
             div class: "nav-items" do
-              a(href: "/") { "jai.moe" }
-              a(href: "https://jaisharma.co.uk") { "contact" }
+              a(href: "/") { site[:info][:name] }
+              site[:info][:links].each do |link|
+                a(href: link[:link]) { link[:name] }
+              end
             end
             div class: "nav-line"
           end
@@ -36,6 +39,6 @@ module Components
 
     private
 
-    attr_reader :title_text
+    attr_reader :site, :title_text
   end
 end

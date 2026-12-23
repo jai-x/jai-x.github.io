@@ -2,7 +2,8 @@
 
 module Pages
   class HomePage < ApplicationPage
-    def initialize(posts)
+    def initialize(site, posts)
+      super(site)
       @posts = posts
     end
 
@@ -11,7 +12,7 @@ module Pages
     end
 
     def view_template
-      render Layout.new("home") do
+      render Layout.new(site, "home") do
         render HomeSection.new("posts") do
           posts.each do |post|
             h3 do
@@ -36,9 +37,5 @@ module Pages
     private
 
     attr_reader :posts
-
-    def ideas
-      @ideas ||= File.read("./ideas.md")
-    end
   end
 end

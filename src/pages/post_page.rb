@@ -2,7 +2,8 @@
 
 module Pages
   class PostPage < ApplicationPage
-    def initialize(post)
+    def initialize(site, post)
+      super(site)
       @post = post
     end
 
@@ -11,7 +12,7 @@ module Pages
     end
 
     def view_template
-      render Layout.new(post.title) do
+      render Layout.new(site, post.title) do
         render Markdown.new(post.markdown)
       end
     end
