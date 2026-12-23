@@ -30,10 +30,10 @@ jobs:
     steps:
       # Checkout repo
       - name: Checkout
-        uses: actions/checkout@v3
+        uses: actions/checkout@v7
       # Setup Ruby
       - name: Setup Ruby
-        uses: ruby/setup-ruby@v1.117.0
+        uses: ruby/setup-ruby@v1
         with:
           ruby-version: ".tool-versions" # Use ruby version in `.tool-versions` file
           bundler-cache: true # Auto run `bundle install`
@@ -42,11 +42,11 @@ jobs:
         run: "./bin/generate"
       # Upload only the ./www directory
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v1
+        uses: actions/upload-pages-artifact@v5
         with:
           # Upload entire repository
           path: "./www"
       # Deploy the site
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v1
+        uses: actions/deploy-pages@v5
