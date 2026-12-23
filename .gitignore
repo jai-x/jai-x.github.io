@@ -1,3 +1,1 @@
-www/*.html
-www/posts/*.html
-Makefile
+/www

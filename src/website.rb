@@ -1,9 +1,12 @@
 # frozen_string_literal: true
 
+require "fileutils"
+
 class Website
   ROOT = Pathname.new(__dir__).parent
+  PUBLIC_DIR = ROOT.join("public")
   WEB_ROOT = ROOT.join("www")
-  WATCHED_FILES = ["src/**/*.rb", "content/**/*"]
+  WATCHED_FILES = ["src/**/*.rb", "public/**/*", "content/**/*"]
                   .map { |glob| ROOT.join(glob).to_s }
                   .freeze
   PORT = 8001
@@ -13,7 +16,11 @@ class Website
   end
 
   def generate
-    pages.each { |page| writer.write page }
+    FileUtils.rm_rf(WEB_ROOT)
+    FileUtils.cp_r(PUBLIC_DIR, WEB_ROOT)
+    puts "✅ Copied public/ to www/"
+
+    pages.each { |page| write(page) }
   end
 
   def serve
@@ -42,7 +49,10 @@ class Website
       .reverse
   end
 
-  def writer
-    @writer ||= PageWriter.new(prefix: WEB_ROOT.to_s)
+  def write(page)
+    path = WEB_ROOT.join(page.path)
+    FileUtils.mkdir_p(path.dirname)
+    File.write(path, page.call)
+    puts "✅ Generated #{path.relative_path_from(ROOT)}"
   end
 end
