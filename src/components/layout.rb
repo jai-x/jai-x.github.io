@@ -15,6 +15,7 @@ module Components
           meta name: "viewport", content: "width=device-width, initial-scale=1"
           link rel: "preload", href: "/static/roboto_slab_regular.ttf", as: "font", crossorigin: true
           link rel: "preload", href: "/static/fira_code_regular.ttf", as: "font", crossorigin: true
+          link rel: "icon", href: "/static/favicon.svg", type: "image/svg+xml"
           link rel: "stylesheet", href: "/static/main.css"
           title { "#{title_text} | jai.moe" }
         end
