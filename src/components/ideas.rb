@@ -23,7 +23,7 @@ module Components
     private
 
     def ideas
-      @ideas ||= File.readlines("./ideas.md").map do |line|
+      @ideas ||= File.readlines(Website::ROOT.join("content", "ideas.md")).map do |line|
         line.strip!
 
         next [NOT_DONE, line] if line.delete_prefix!("- [ ] ")

@@ -3,7 +3,7 @@
 class Website
   ROOT = Pathname.new(__dir__).parent
   WEB_ROOT = ROOT.join("www")
-  WATCHED_FILES = ["src/**/*.rb", "posts/*.md", "projects.md", "ideas.md"]
+  WATCHED_FILES = ["src/**/*.rb", "content/**/*"]
                   .map { |glob| ROOT.join(glob).to_s }
                   .freeze
   PORT = 8001
@@ -36,7 +36,7 @@ class Website
   end
 
   def all_posts
-    Dir[ROOT.join("posts", "*.md")]
+    Dir[ROOT.join("content", "posts", "*.md")]
       .map { |src| Post.new(src) }
       .sort
       .reverse

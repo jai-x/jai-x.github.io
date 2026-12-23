@@ -9,7 +9,7 @@ module Components
     private
 
     def projects
-      @projects ||= File.read("./projects.md")
+      @projects ||= File.read(Website::ROOT.join("content", "projects.md"))
     end
   end
 end
