@@ -2,6 +2,14 @@
 
 module Components
   class Markdown < Phlex::HTML
+    REDCARPET_OPTIONS = {
+      tables: true,
+      fenced_code_blocks: true,
+      footnotes: true,
+      autolink: true,
+      no_intra_emphasis: true,
+    }.freeze
+
     def initialize(content)
       @content = content
     end
@@ -18,20 +26,12 @@ module Components
       Redcarpet::Markdown.new(CustomRedcarpetRenderer, REDCARPET_OPTIONS)
     end
 
-    REDCARPET_OPTIONS = {
-      tables: true,
-      fenced_code_blocks: true,
-      footnotes: true,
-      autolink: true,
-      no_intra_emphasis: true,
-    }.freeze
-
     class CustomRedcarpetRenderer < Redcarpet::Render::HTML
       include Rouge::Plugins::Redcarpet
 
       def block_code(code, lang)
         lang, filename = lang&.split(":")
-        parsed = super(code, lang)
+        parsed = super
         MarkdownCodeBlock.new(parsed, lang, filename).call
       end
 

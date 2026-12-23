@@ -1,16 +1,6 @@
-# The behavior of RuboCop can be controlled via the .rubocop.yml
-# configuration file. It makes it possible to enable/disable
-# certain cops (checks) and to alter their behavior if they accept
-# any parameters. The file can be placed either in your home
-# directory or in some project directory.
-#
-# RuboCop will start looking for the configuration file in the directory
-# where the inspected file is and continue its way up to the root directory.
-#
-# See https://docs.rubocop.org/rubocop/configuration
-#
 AllCops:
   NewCops: enable
+  SuggestExtensions: false
 
 Style/StringLiterals:
   EnforcedStyle: double_quotes
@@ -19,16 +9,29 @@ Style/Documentation:
   Enabled: false
 
 Style/TrailingCommaInHashLiteral:
-  EnforcedStyleForMultiline: 'consistent_comma'
+  EnforcedStyleForMultiline: consistent_comma
 
 Style/TrailingCommaInArrayLiteral:
-  EnforcedStyleForMultiline: 'consistent_comma'
+  EnforcedStyleForMultiline: consistent_comma
+
+Style/TrailingCommaInArguments:
+  EnforcedStyleForMultiline: consistent_comma
 
 Lint/MissingSuper:
   Enabled: false
 
+# Phlex templates are long and branchy by nature
 Metrics/AbcSize:
-  Enabled: 20
+  Max: 25
+  AllowedMethods: ['view_template']
 
 Metrics/MethodLength:
-  Enabled: 25
+  Max: 40
+  AllowedMethods: ['view_template']
+
+# `main { yield }` is idiomatic in Phlex layouts
+Style/ExplicitBlockArgument:
+  Enabled: false
+
+Metrics/BlockLength:
+  Max: 40
