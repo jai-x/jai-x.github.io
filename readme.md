@@ -1,23 +1,22 @@
 # jai.moe
 
-My slightly overcomplicated static site
+My personal site: posts, projects and ideas.
 
-## requirements
+## Setup
 
-- Install `asdf` version manager
-- Use `asdf` to install `ruby`
-- Use `bundle install` to install the required gems
+Install Ruby with `mise` (or any `.tool-versions` manager), then `bundle install`.
 
-## running
+## Running
 
-- Run `./bin/generate` to generate the website inside the `./www` directory
-- Run `./bin/serve` to serve the `./www` directory on `localhost:8080`
+- `./run`: build with drafts, serve on http://localhost:8001, rebuild on change
+- `./run generate`: build the production site into `www/`
+- `./run serve`: serve `www/` only
+- `bundle exec rubocop`: lint
 
-## structure
+## Structure
 
-- `./ideas.md`: place to put ideas
-- `./bin`: ruby scripts to generate and run the website
-- `./posts`: mardown source files to generate website posts
-- `./www`: website generation output dir
-- `./www/static`: website static files like fonts and css
-- `./www/misc`: website content that isn't auto-generated, needs to be manually linked
+- `site.yml`: site name, nav links and dev server port
+- `content/`: posts (`posts/*.md`), `projects.md` and `ideas.md`
+- `public/`: copied as-is into `www/` (css, fonts, favicon, `misc/` pages)
+- `src/`: `website.rb` (build + serve), `pages.rb` (the page list), `pages/` and `components/` (Phlex)
+- `www/`: build output, not committed
