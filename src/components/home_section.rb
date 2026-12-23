@@ -6,10 +6,10 @@ module Components
       @title = title
     end
 
-    def template(&block)
+    def view_template
       section class: "home-section" do
         h2 { @title }
-        yield_content(&block)
+        yield
         hr
       end
     end

@@ -10,7 +10,7 @@ module Pages
       "posts/#{post.slug}.html"
     end
 
-    def template
+    def view_template
       render Layout.new(post.title) do
         render Markdown.new(post.markdown)
       end

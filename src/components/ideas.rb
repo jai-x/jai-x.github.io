@@ -9,7 +9,7 @@ module Components
       UNKNOWN     = "❓",
     ].freeze
 
-    def template
+    def view_template
       p do
         ideas.each do |(status, line)|
           div(class: "idea-row") do

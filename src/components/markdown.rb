@@ -6,8 +6,8 @@ module Components
       @content = content
     end
 
-    def template
-      unsafe_raw markdown.render(content)
+    def view_template
+      raw safe(markdown.render(content))
     end
 
     private

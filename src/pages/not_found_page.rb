@@ -6,7 +6,7 @@ module Pages
       "404.html"
     end
 
-    def template
+    def view_template
       render Layout.new("404") do
         h1 { "404" }
         p { "Page not found" }

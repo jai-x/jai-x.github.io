@@ -6,7 +6,7 @@ module Components
       @title_text = title
     end
 
-    def template(&block)
+    def view_template
       doctype
 
       html do
@@ -23,16 +23,13 @@ module Components
           nav do
             div class: "nav-items" do
               a(href: "/") { "jai.moe" }
-              a(href: "https://twitter.com/jai_1337") { "twitter" }
-              a(href: "https://github.com/jai-x") { "github" }
               a(href: "https://github.com/jai-x/jai-x.github.io") { "source" }
-              a(href: "mailto:jai@jai.moe") { "email" }
-              a(href: "/cv.html") { "cv" }
+              a(href: "https://jaisharma.co.uk") { "contact" }
             end
             div class: "nav-line"
           end
 
-          main { yield_content(&block) }
+          main { yield }
         end
       end
     end

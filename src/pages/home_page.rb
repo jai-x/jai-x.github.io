@@ -10,7 +10,7 @@ module Pages
       "index.html"
     end
 
-    def template
+    def view_template
       render Layout.new("home") do
         render HomeSection.new("posts") do
           posts.each do |post|

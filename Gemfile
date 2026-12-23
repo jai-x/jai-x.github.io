@@ -2,7 +2,7 @@
 
 source "https://rubygems.org"
 
-gem "activesupport", require: "active_support/core_ext/string/inflections"
+gem "activesupport", require: ["active_support/core_ext/string/inflections", "active_support/core_ext/object/blank"]
 gem "filewatcher"
 gem "phlex"
 gem "redcarpet"

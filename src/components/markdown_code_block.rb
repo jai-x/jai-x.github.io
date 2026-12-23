@@ -8,12 +8,12 @@ module Components
       @filename = filename
     end
 
-    def template
+    def view_template
       div class: "code-block" do
         div(class: "code-label") { label } if lang.present?
         pre do
           code class: "code-highlight" do
-            unsafe_raw parsed
+            raw safe(parsed)
           end
         end
       end

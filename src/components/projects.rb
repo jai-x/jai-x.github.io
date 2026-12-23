@@ -2,7 +2,7 @@
 
 module Components
   class Projects < Phlex::HTML
-    def template
+    def view_template
       render Markdown.new(projects)
     end
 
