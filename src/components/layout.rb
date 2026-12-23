@@ -23,7 +23,6 @@ module Components
           nav do
             div class: "nav-items" do
               a(href: "/") { "jai.moe" }
-              a(href: "https://github.com/jai-x/jai-x.github.io") { "source" }
               a(href: "https://jaisharma.co.uk") { "contact" }
             end
             div class: "nav-line"
